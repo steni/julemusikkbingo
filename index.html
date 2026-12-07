@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Julemusikkbingo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festive and warm, but a working host's kit for one evening
+   IDEA: a printed bingo strip — three cards per sheet, red, pine and gold letter tiles
+   PICTURE: the sheet itself, on screen and on paper; in play, a big player deck
+   COLOUR and TYPE: Christmas red leads, pine supports, gold accents; Bowlby One for letters, Figtree for text
+   LAYOUT: red band with tabs; each tab is one tool: prepare, sheets, play, rules */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170b0e);--ink:light-dark(#1c1416,#f6eee9);--mut:light-dark(#6b5a5e,#c9b7bb);--line:light-dark(#eadede,#3b242a);--soft:light-dark(#fbf1ef,#25131a);--red:#b3122e;--pine:#1d5c3a;--gold:#d99a1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.L{font-family:"Bowlby One",Impact,sans-serif;font-weight:400}
+.top{background:var(--red);color:#fff;padding:22px max(5vw,16px) 0}
+.top h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.05}
+.top p{margin:4px 0 14px;opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{font:600 16px Figtree,sans-serif;border:0;border-radius:10px 10px 0 0;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(22px,3vw,44px) max(5vw,16px);max-width:1240px}
+.v{display:none}.v.on{display:block}
+h2{font-size:26px;line-height:1.1;margin:0 0 10px}
+.mut{color:var(--mut)}
+ol.steps{padding-left:1.3em;max-width:72ch}ol.steps li{margin:0 0 14px}
+.btn{font:600 16px Figtree,sans-serif;min-height:44px;padding:9px 16px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+input{font:16px Figtree,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.tip{background:var(--soft);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;max-width:75ch}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0 6px;max-width:1100px}
+.cat{border-radius:12px;color:#fff;padding:12px 14px}.cat .L{font-size:28px;line-height:1}.cat div{font-weight:600}
+kbd{font:600 14px Figtree,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--soft)}
+/* sheet + card */
+.bc{border:2.5px solid var(--red);border-radius:12px;padding:7px 8px 8px;display:flex;flex-direction:column;gap:4px;background:#fff;color:#1c1416}
+.bt{font:800 13px Figtree,sans-serif;color:var(--red)}
+.g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.lt{border-radius:7px;color:#fff;text-align:center;padding:3px 2px 4px;display:flex;flex-direction:column;justify-content:center}
+.lt .L{font-size:19px;line-height:1}.lt small{font-size:9.5px;font-weight:600;line-height:1.1;margin-top:1px}
+.k0,.k3{background:var(--red)}.k1,.k4{background:var(--pine)}.k2{background:var(--gold);color:#2a1a00}
+.c{border:1.2px solid #dccbcb;border-radius:6px;min-height:50px;padding:3px;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;overflow-wrap:break-word;hyphens:manual}
+.c b{font-size:11px;line-height:1.1}.c i{font-style:normal;font-size:9px;color:#6b5a5e;line-height:1.1;margin-top:1px}
+.c.free{background:#fdf3dc;border-color:var(--gold)}.c.free b{font-family:"Bowlby One",sans-serif;font-weight:400;font-size:15px;color:var(--red)}
+.c.hit{background:#cfe8d8;border-color:var(--pine)}
+.mini .c{min-height:40px}.mini .c i{display:none}.mini .c b{font-size:10px}.mini .lt small{display:none}.mini .lt .L{font-size:16px}
+/* player deck */
+.deck{border:2px solid var(--red);border-radius:16px;padding:16px 18px;margin:0 0 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center}
+.deck .nr{font:800 15px Figtree,sans-serif;color:var(--red)}
+.deck .nt{font:800 clamp(22px,3vw,30px)/1.15 Figtree,sans-serif;margin:2px 0}
+.deck .na{color:var(--mut)}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;width:0;background:var(--pine);transition:width .2s linear}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.ctl .btn{min-width:96px}
+.ctl #pPlay{min-width:150px;font-size:18px}
+.pst{grid-column:1/-1;font-weight:600;margin:0}
+.pst.warn{color:var(--red)}
+.opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;color:var(--mut);font-size:15px}
+.opts button{min-height:36px;padding:4px 12px}
+.opts button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.opts label{display:flex;gap:6px;align-items:center}
+.opts input[type=checkbox]{min-height:0;width:20px;height:20px}
+@media(max-width:860px){.deck{grid-template-columns:minmax(0,1fr)}.ctl{justify-content:flex-start}}
+/* play view */
+.play{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.col h3{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:center;line-height:1.2}.col h3 .L{font-size:20px;color:var(--red)}
+.song{display:flex;width:100%;text-align:left;gap:8px;align-items:flex-start;font:15px/1.25 Figtree,sans-serif;min-height:44px;padding:8px 10px;margin:0 0 4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.song span{color:var(--mut);font-size:13px;display:block}
+.song[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}.song[aria-pressed=true] span{color:#d7ecdf}
+.song::before{content:"";flex:none;width:16px;height:16px;border:2px solid currentColor;border-radius:4px;margin-top:2px}
+.song[aria-pressed=true]::before{background:#fff}
+.side{position:sticky;top:12px;display:grid;gap:18px}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font:800 clamp(28px,4vw,40px)/1 Figtree,sans-serif}
+.ph{display:flex;gap:6px;flex-wrap:wrap}.ph button{flex:1 1 90px}
+.ph button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1a00}
+.ok{color:var(--pine);font-weight:800}.no{color:var(--red);font-weight:800}
+.res .bc{margin-top:8px}
+.say{font-size:18px;max-width:64ch;background:var(--soft);padding:18px 22px;border-radius:12px}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+@media(max-width:600px){.c{min-height:44px}.c b{font-size:9.5px}.c i{display:none}.lt small{font-size:7.5px}}
+/* printed sheet: real A4 size (198 x 284 mm inside 6 mm margins) on screen too, so text fitting measured on screen holds on paper */
+.sheets{display:grid;gap:24px;margin-top:16px;overflow-x:auto;padding:4px 4px 12px}
+.sheet{width:198mm;height:284mm;box-sizing:content-box;padding:6mm;background:#fff;color:#1c1416;border-radius:6px;box-shadow:0 1px 8px rgba(0,0,0,.2);display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:4mm 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .bc{border:.6mm solid var(--red);border-radius:3mm;padding:1.5mm;gap:.9mm}
+.sheet .bt{font-size:8pt}
+.sheet .g{gap:.8mm}
+.sheet .lt{border-radius:1.4mm;padding:.9mm .3mm 1.1mm;justify-content:flex-start}
+.sheet .lt .L{font-size:13pt}
+.sheet .lt small{font-size:5.6pt;line-height:1.05;margin-top:.4mm}
+.sheet .c{aspect-ratio:1/1;min-height:0;padding:.7mm;border:.25mm solid #d8c6c6;border-radius:1.4mm;overflow-wrap:normal}
+.sheet .c b{font-size:8pt;line-height:1.08}
+.sheet .c i{font-size:6pt;line-height:1.1;margin-top:.6mm;color:#5e4e52}
+.sheet .c.free b{font-size:13pt}
+.info{border:.6mm solid var(--gold);border-radius:3mm;padding:5mm 5.5mm;display:flex;flex-direction:column;gap:3.2mm;font-size:8.5pt;line-height:1.3;color:#1c1416}
+.info .logo{font-size:17pt;color:var(--red);line-height:1}
+.info .arknr{font:800 26pt/1 Figtree,sans-serif}
+.info .navn{font-size:11pt;display:flex;gap:2mm;align-items:flex-end}.info .navn span{flex:1;border-bottom:.3mm solid #1c1416;height:6mm}
+.info ul{list-style:none;margin:0;padding:0;display:grid;gap:1.6mm}
+.info li{display:flex;gap:2.5mm;align-items:baseline}
+.info li .L{font-size:11pt;width:5mm;flex:none;text-align:center}
+.info .rule{color:#5e4e52;font-size:8pt;margin:0}
+#v-ark:not(.on){display:block;position:absolute;left:-99999px;top:0;visibility:hidden}
+@media print{
+  @page{size:A4 portrait;margin:6mm}
+  body{background:#fff}
+  .top,.noprint,.v:not(#v-ark){display:none!important}
+  #v-ark{display:block!important;position:static!important;visibility:visible!important}.band{padding:0;max-width:none}
+  .sheets{display:block;margin:0;padding:0;overflow:visible}
+  .sheet{padding:0;border-radius:0;box-shadow:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Julemusikkbingo</h1>
+  <p>Fem kategorier, én per bokstav. 75 julesanger. Alle spiller med hvert sitt ark med tre brett.</p>
+  <nav id="nav">
+    <button data-v="forbered">Forberedelse</button>
+    <button data-v="ark">Ark</button>
+    <button data-v="spill">Spill</button>
+    <button data-v="regler">Regler og manus</button>
+  </nav>
+</header>
+
+<main>
+<section class="v band" id="v-forbered">
+  <h2>Slik gjør du det klart</h2>
+  <div class="cats" id="catlist"></div>
+  <ol class="steps">
+    <li><b>Skriv ut arkene.</b> <a href="julemusikkbingo-ark.pdf">Last ned arkene som PDF</a> (<span class="nsheets"></span> ark, ett per A4-side). Alle får hvert sitt ark med tre brett. Skriv ut like mange som det kommer folk, og noen ekstra. Del dem ut tilfeldig.</li>
+    <li><b>Bruk en datamaskin med Chrome eller Edge.</b> Musikken spilles av rett her på siden, så koble høyttaleren til datamaskinen. Ingenting skal installeres. Spotify-appen trenger ikke være åpen.</li>
+    <li><b>Logg inn med Spotify-kontoen din (Premium).</b> Første gang spør Spotify om lov til å spille av musikk. Trykk «Godta». Du kommer tilbake hit av deg selv.
+      <div class="row"><button class="btn" id="fLogin">Logg inn med Spotify</button><span id="fLoginSt" class="mut"></span></div></li>
+    <li><b>Prøv før gjestene kommer.</b> Gå til «Spill», trykk <b>Spill</b> og hør at musikken kommer. Trykk <b>Pause</b>. Trykk så «Nytt spill (nullstill)», så starter du fra sang 1 når det gjelder.</li>
+    <li><b>Ikke vis denne siden på storskjerm.</b> Den viser navnet på sangen som spilles.</li>
+  </ol>
+  <p class="tip"><b>Under spillet:</b> <b>Pause</b> når noen roper BINGO, og <b>Fortsett</b> når du har sjekket arket. <b>Neste</b> og <b>Forrige</b> flytter én sang per trykk, og skjermen viser med én gang hvor du skal. <b>+15 s</b> gir mer av sangen som går. <b>Fra start</b> spiller sangen fra begynnelsen hvis ingen kjenner den igjen. På tastaturet: <kbd>mellomrom</kbd> pause · <kbd>→</kbd> neste · <kbd>←</kbd> forrige.</p>
+</section>
+
+<section class="v band" id="v-ark">
+  <div class="noprint">
+    <h2>Arkene</h2>
+    <p class="mut">Tre brett per ark. Til sammen har de tre brettene hver sang i B, I, G og O én gang, og 12 av 15 i N. Hver sang som spilles teller altså for nesten alle. <a href="julemusikkbingo-ark.pdf">PDF for utskrift</a>.</p>
+  </div>
+  <div class="sheets" id="sheets"></div>
+</section>
+
+<section class="v band" id="v-spill">
+  <div class="deck" id="deck">
+    <div>
+      <div class="nr" id="pNr">Sang 1 av 75</div>
+      <div class="nt" id="pT">Klar</div>
+      <div class="na" id="pA"></div>
+      <div class="bar"><i id="pBar"></i></div>
+      <div class="mut" id="pLeft"></div>
+    </div>
+    <div class="ctl">
+      <button class="btn ghost" id="pPrev">Forrige</button>
+      <button class="btn" id="pPlay">Spill</button>
+      <button class="btn ghost" id="pNext">Neste</button>
+      <button class="btn ghost" id="pMore">+15 s</button>
+      <button class="btn ghost" id="pAgain">Fra start</button>
+    </div>
+    <p class="pst" id="pSt" role="status"></p>
+    <div class="opts">
+      <span>Sekunder per sang:</span>
+      <span id="pSek"><button class="btn ghost" data-s="25">25</button> <button class="btn ghost" data-s="35">35</button> <button class="btn ghost" data-s="45">45</button></span>
+      <label><input type="checkbox" id="pChorus"> Start inn mot refrenget</label>
+      <button class="btn ghost" id="pOut" hidden>Logg ut av Spotify</button>
+    </div>
+  </div>
+  <div class="play">
+    <div>
+      <div class="row"><input id="q" type="search" placeholder="Søk etter sang eller artist" aria-label="Søk etter sang"><button class="btn ghost" id="undo">Angre siste kryss</button></div>
+      <p class="mut" style="margin:0 0 10px">Sangene krysses av når de starter. Trykk på en sang for å krysse av eller fjerne krysset for hånd.</p>
+      <div class="cols" id="cols"></div>
+    </div>
+    <aside class="side">
+      <div class="box">
+        <div class="big" id="count">0 av 75</div>
+        <div class="mut" id="last"></div>
+      </div>
+      <div class="box">
+        <b>Vi spiller om</b>
+        <div class="ph" id="phase" style="margin-top:8px">
+          <button class="btn ghost" data-p="0">1 rad</button><button class="btn ghost" data-p="1">2 rader</button><button class="btn ghost" data-p="2">Fullt brett</button>
+        </div>
+        <p class="mut" style="margin:10px 0 4px">Antall spillere:</p>
+        <div class="row" style="margin:0"><input id="teams" type="number" min="1" inputmode="numeric" aria-label="Antall spillere" style="width:90px"><span class="mut">spillere (ark 1 og oppover)</span></div>
+        <p id="who" style="margin:10px 0 0"></p>
+      </div>
+      <div class="box">
+        <b>Sjekk et ark</b>
+        <div class="row"><input id="chk" type="number" min="1" inputmode="numeric" placeholder="Arknummer" aria-label="Arknummer" style="width:150px"><button class="btn" id="chkb">Sjekk</button></div>
+        <div id="res" class="res" role="status"></div>
+      </div>
+      <div class="row"><button class="btn ghost" id="reset">Nytt spill (nullstill)</button><span id="resetq"></span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="v band" id="v-regler">
+  <h2>Si dette før første sang</h2>
+  <div class="say" id="say"></div>
+  <h2 style="margin-top:28px">Tips til spillelederen</h2>
+  <ul style="max-width:70ch">
+    <li><b>35 sekunder per sang.</b> Det rekker til å kjenne igjen sangen og finne den på tre brett. Kortere blir stress, lengre dreper tempoet.</li>
+    <li>Når noen roper: trykk <b>Pause</b> (musikken fader ut), skriv arknummeret i «Sjekk et ark», og trykk <b>Fortsett</b> når dere er ferdige.</li>
+    <li>Står hele rommet fast? Gi et hint: «fra Love Actually», «fra Tre nøtter til Askepott».</li>
+    <li>Lukker du siden eller går maskinen i dvale, husker siden hvor du var. Trykk <b>Spill</b>, så fortsetter den på samme sang.</li>
+  </ul>
+</section>
+</main>
+
+<script>
+{
+const DATA={"players":25,"clientId":"","cats":[{"l":"B","n":"Norske juleklassikere","k":"Norsk jul","s":[["Himmel på jord","Kurt Nilsen & KORK","0WFyQgDzbQCfJuxcHW4Zrt",215],["Home for Christmas","Maria Mena","3E0fq2gqsNbQo5paAuEcmc",232],["Julekveldsvisa","Alf Prøysen","5MLaFMlqnGrHyX2ZzGRilL",181],["Hem'att tel jul","Vazelina Bilopphøggers","7cbgD4AX5aXPCY3vaydGZu",202],["Stjernesludd","DumDum Boys","64tnptpzfPvu2b708eewB4",286],["Når snøen smelter","Astrid S","55Swq5WAY0DqCSqZ7OXRIY",160],["Jul i svingen","Sissel Kyrkjebø & Odd Nordstoga","3IbcZ1k9A4hNYTek5W8orw",222],["Vinter og sne","Wenche Myhre","4lHWC6bC93yxQbzL63Qauj",163],["En stjerne skinner i natt","Oslo Gospel Choir","3KMc0U9VvdfO7prTinQz3T",214],["Når himmelen faller ned","Anne Grete Preus","5aasUgkPxYhqKcxmNLotmH",233],["Stjernestøv","Aurora","2g7kOfDm0QfGHICnvJfP0e",198],["Snømannen Kalle","Dizzie Tunes","6umpifUGqz2Gjnw7i35J51",125],["Glade jul","Sølvguttene","5OgHQAuvUPpFqMtz4dT0x2",175],["Musevisa","Alf Prøysen","1WDxAAzaf9GOYFelZYY4AN",181],["Nordnorsk julesalme","Maria Haukaas Mittet & Oslo Gospel Choir","6Bw5hKNyFd3O1D6ofOdHtO",264]]},{"l":"I","n":"Internasjonale 50- og 60-tallsklassikere","k":"50- og 60-tallet","s":[["Rockin' Around the Christmas Tree","Brenda Lee","2EjXfH91m7f8HiJN1yQg97",126],["Jingle Bell Rock","Bobby Helms","7vQbuQcyTflfCIOu3Uzzya",131],["The Christmas Song","Nat King Cole","4PS1e8f2LvuTFgUs1Cn3ON",192],["White Christmas","Bing Crosby","3XsaSIPWvM61RIFfeb0BBR",184],["Let It Snow! Let It Snow! Let It Snow!","Dean Martin","1dQPM6NTmRjDHFiXQpwEOi",118],["Have Yourself a Merry Little Christmas","Frank Sinatra","2FPfeYlrbSBR8PwCU0zaqq",207],["Blue Christmas","Elvis Presley","3QiAAp20rPC3dcAtKtMaqQ",130],["It's the Most Wonderful Time of the Year","Andy Williams","5hslUAKq9I9CG2bAulFkHN",153],["Sleigh Ride","The Ronettes","5ASM6Qjiav2xPe7gRkQMsQ",186],["Christmas (Baby Please Come Home)","Darlene Love","46pF1zFimM582ss1PrMy68",170],["Santa Baby","Eartha Kitt","59hKzj0h6ElhQv8rBqvpUz",207],["A Holly Jolly Christmas","Burl Ives","77khP2fIVhSW23NwxrRluh",136],["Run Rudolph Run","Chuck Berry","1B7EyrgjmaUxyMSdy4li1m",163],["Jingle Bells","Frank Sinatra","4HEOgBHRCExyYVeTyrXsnL",121],["Santa Claus Is Coming to Town","Jackson 5","2QpN1ZVw8eJO5f7WcvUA1k",144]]},{"l":"N","n":"Pop og nostalgi (70-, 80- og 90-tallet)","k":"70-, 80- og 90-tallet","s":[["Last Christmas","Wham!","2FRnf9qhLbvw8fu4IBXx78",263],["All I Want for Christmas Is You","Mariah Carey","0bYg9bo50gSsH3LtXe2SQn",242],["Do They Know It's Christmas?","Band Aid","4Yg2w0P29BBBMixyeNjDtj",223],["Happy Xmas (War Is Over)","John Lennon & Yoko Ono","27RYrbL6S02LNVhDWVl38b",214],["Wonderful Christmastime","Paul McCartney","1SV1fxF65n9NhRHp3KlBuu",228],["Driving Home for Christmas","Chris Rea","0ZoHHROTzwIYeNAHRPedTY",240],["Merry Christmas Everyone","Shakin' Stevens","2TE4xW3ImvpltVU0cPcKUn",220],["Step Into Christmas","Elton John","6sBWmE23q6xQHlnEZ8jYPT",272],["Merry Xmas Everybody","Slade","3noyDtJyrCdjFy2sPTqS8p",224],["Feliz Navidad","José Feliciano","0oPdaY4dXtc3ZsaG17V972",182],["Happy New Year","ABBA","4AsvGVDWs16fqIiIdDzyvX",264],["O Holy Night","Céline Dion","5547x0ZawobhfSeh2QKAca",321],["Mistletoe and Wine","Cliff Richard","3AgiRs3oxc2dFh0CPUHXJs",245],["Do You Hear What I Hear?","Whitney Houston","3vIcslpZ6kMlxuYHCA9xfT",212],["Stay Another Day","East 17","4wYCe9tSmUolNU4WmJKbZy",267]]},{"l":"G","n":"Moderne julehits","k":"Moderne julehits","s":[["It's Beginning to Look a Lot Like Christmas","Michael Bublé","3it2BvJfyhPEWF3kD2TZJ1",207],["Snowman","Sia","7uoFMmxln0GPXQ0AcCBXRq",166],["Santa Tell Me","Ariana Grande","0lizgQ7Qw35od7CYaoMBZb",204],["Mistletoe","Justin Bieber","7xapw9Oy21WpfEcib2ErSA",183],["Underneath the Tree","Kelly Clarkson","3nAp4IvdMPPWEH9uuXFFV5",230],["Merry Christmas","Ed Sheeran & Elton John","3bH2Eu9A9ymI4UnGHRmoXg",209],["You Make It Feel Like Christmas","Gwen Stefani & Blake Shelton","2OQ6a4CfUeYskpTTgyawyJ",157],["Bring Me Love","John Legend","3KBI0Hji14pyi1ww1B1v55",199],["Cozy Little Christmas","Katy Perry","02FaKXXL7KUtRc7K0k54tL",183],["Christmas Tree Farm","Taylor Swift","2mvabkN1i2gLnGAPUVdwek",228],["One More Sleep","Leona Lewis","78pn8k7RogKo2oxl0DyX6d",240],["Christmas Lights","Coldplay","4fzyvSu73BhGvi96p2zwjL",242],["Santa's Coming for Us","Sia","1N1ZpYUJc9fwrqk53FGgWv",207],["Mary, Did You Know?","Pentatonix","4z8sz6E4YyFuEkv5o7IJni",203],["DJ Play a Christmas Song","Cher","18uSfZqFBxQFi8CsXOIbhy",209]]},{"l":"O","n":"Film, TV, rock og guilty pleasures","k":"Film, rock og guilty pleasures","s":[["Fairytale of New York","The Pogues & Kirsty MacColl","3VTNVsTTu05dmTsVFrmGpK",272],["Thank God It's Christmas","Queen","2AEjZQblAZwdbcYA1qiexM",262],["Santa Claus Is Comin' to Town","Bruce Springsteen","6s2wpWPFPAgKg2LXxi1Oee",268],["Please Come Home for Christmas","Bon Jovi","5tbSC9aFC7fzlI3BMEs2Wr",173],["Christmas Is All Around","Billy Mack (Love Actually)","2bWizjWMdoTFUmMdaZsZsi",228],["Somewhere in My Memory","John Williams (Alene Hjemme)","5iu3nNBqLd1St9pNQbbs8a",230],["Kdepak ty ptáčku hnízdo máš","Karel Gott (Tre nøtter til Askepott)","0FCCrsgjgqsaqg401j0Bxj",177],["Christmas Time (Don't Let the Bells End)","The Darkness","46w8k81V0eSBx64XuVHxT2",212],["Merry Christmas (I Don't Want to Fight Tonight)","Ramones","6HA6r647BX7lOIDzQ3PBb9",129],["I Wish It Could Be Christmas Everyday","Wizzard","1mH6tZC6iXIHPI6EixCwxw",279],["Mary's Boy Child / Oh My Lord","Boney M.","2qqZ5fOGuNvYVzgPFDLQ4l",241],["Carol of the Bells","Trans-Siberian Orchestra","4Tj6hKNP3MeqgSV3p9XILH",209],["It's Hard to Be a Nissemann","The Julekalender","4X5b8TGBJ7nSPoqb66XIKi",172],["Christmas in Hollis","Run-D.M.C.","41onDks2UPbyjer5fMeUWf",179],["Himlen i min famn","Carola","6135boBE5RW4RWfS7WN2mD",296]]}],"sheets":[[[[2,20,37,55,68],[10,18,39,49,67],[12,19,-1,59,72],[8,15,30,51,74],[9,16,33,45,70]],[[14,27,35,50,61],[3,23,31,47,62],[5,22,-1,54,63],[6,29,38,56,64],[0,17,42,48,65]],[[13,25,41,58,71],[11,28,40,57,73],[7,21,-1,46,69],[1,24,36,52,60],[4,26,32,53,66]]],[[[10,17,32,52,71],[4,29,43,58,63],[2,18,-1,50,61],[6,24,40,46,69],[0,15,35,53,65]],[[5,20,39,57,74],[8,27,44,45,60],[12,26,-1,59,70],[1,25,37,55,64],[14,16,31,56,68]],[[13,23,41,51,67],[9,28,38,49,72],[7,21,-1,48,62],[3,19,36,54,73],[11,22,34,47,66]]],[[[1,29,42,59,64],[6,27,32,51,69],[7,17,-1,55,60],[8,25,37,53,63],[12,15,40,50,70]],[[4,18,35,58,74],[2,23,41,54,62],[3,19,-1,56,61],[11,22,38,46,72],[10,21,44,49,71]],[[0,26,39,52,68],[5,20,33,47,73],[13,28,-1,45,65],[14,16,31,48,66],[9,24,43,57,67]]],[[[8,22,30,45,65],[11,23,34,49,62],[10,24,-1,54,70],[4,28,41,47,68],[1,16,43,55,63]],[[2,29,36,57,60],[3,18,33,46,61],[6,21,-1,59,71],[0,25,44,53,69],[9,19,32,56,66]],[[14,26,42,52,64],[7,27,37,48,72],[12,15,-1,58,67],[5,17,38,50,74],[13,20,31,51,73]]],[[[6,18,41,54,65],[9,23,35,48,63],[14,21,-1,45,67],[5,20,38,58,69],[4,24,39,52,61]],[[10,25,30,53,62],[8,15,31,51,70],[2,28,-1,50,72],[3,29,33,47,64],[11,19,43,59,73]],[[1,16,40,57,71],[13,22,34,56,66],[0,17,-1,49,68],[12,27,44,46,60],[7,26,36,55,74]]],[[[11,22,38,53,66],[1,24,33,52,62],[3,20,-1,51,60],[12,19,31,47,61],[6,28,42,46,68]],[[14,26,32,50,73],[2,16,43,48,67],[10,23,-1,57,71],[7,21,44,49,63],[13,18,39,55,72]],[[4,15,30,45,69],[5,25,40,56,74],[0,17,-1,58,65],[9,27,37,59,64],[8,29,36,54,70]]],[[[7,15,32,50,62],[5,25,42,58,72],[2,26,-1,46,69],[12,23,35,49,65],[14,24,44,54,73]],[[9,18,30,47,61],[1,22,36,56,71],[10,29,-1,57,60],[8,17,41,45,63],[13,28,37,59,64]],[[6,27,40,48,74],[4,16,33,52,66],[11,21,-1,51,67],[3,19,39,53,70],[0,20,38,55,68]]],[[[13,16,37,56,71],[10,15,44,52,64],[6,21,-1,57,67],[14,18,38,58,74],[11,24,31,59,65]],[[3,28,43,55,70],[12,19,34,54,69],[8,22,-1,51,62],[9,27,35,48,61],[5,20,42,49,73]],[[0,29,36,46,72],[2,23,32,47,63],[1,25,-1,53,66],[7,17,30,45,60],[4,26,40,50,68]]],[[[6,21,41,53,67],[2,17,44,46,63],[9,20,-1,57,70],[8,16,39,54,64],[0,25,35,50,74]],[[13,24,31,55,61],[5,27,36,58,66],[10,19,-1,51,73],[7,26,34,45,72],[11,23,38,49,68]],[[1,15,37,48,62],[14,28,43,47,69],[12,29,-1,52,71],[4,22,30,56,65],[3,18,42,59,60]]],[[[14,19,32,46,66],[0,18,42,50,70],[11,21,-1,52,64],[6,28,33,54,65],[2,24,44,56,73]],[[4,16,30,57,69],[7,15,36,51,67],[10,20,-1,55,72],[5,26,34,47,61],[12,27,38,53,62]],[[9,25,41,45,68],[13,23,40,58,60],[8,29,-1,48,63],[1,17,35,49,74],[3,22,37,59,71]]],[[[12,22,35,45,64],[10,23,41,55,63],[1,26,-1,46,70],[14,29,44,51,73],[7,19,36,47,72]],[[4,27,42,56,74],[5,28,38,48,61],[0,25,-1,58,67],[8,17,31,49,71],[11,15,30,52,66]],[[6,18,40,59,62],[2,21,33,53,60],[3,20,-1,54,68],[9,16,37,57,69],[13,24,32,50,65]]],[[[12,23,35,45,63],[3,22,30,55,66],[8,28,-1,59,72],[5,21,37,57,64],[4,20,33,53,73]],[[7,24,34,51,71],[2,29,39,54,62],[1,16,-1,50,69],[11,19,31,56,74],[0,27,41,47,68]],[[14,26,38,48,60],[13,25,43,52,70],[6,18,-1,58,61],[9,15,32,46,65],[10,17,44,49,67]]],[[[5,16,31,54,64],[14,25,35,55,67],[8,24,-1,59,70],[4,20,44,48,68],[13,21,30,58,71]],[[12,29,34,51,69],[0,22,32,57,62],[3,27,-1,49,66],[6,15,42,46,73],[2,18,43,50,65]],[[9,19,36,56,72],[10,17,38,53,74],[1,26,-1,47,63],[11,28,41,52,61],[7,23,39,45,60]]],[[[12,23,42,55,60],[13,26,40,58,68],[3,29,-1,52,69],[5,19,44,49,73],[6,27,30,47,67]],[[14,25,31,45,72],[9,17,38,56,74],[0,21,-1,51,63],[7,22,43,46,62],[10,18,41,53,61]],[[8,24,32,50,71],[2,16,33,54,65],[1,28,-1,57,66],[4,20,39,59,64],[11,15,37,48,70]]],[[[13,17,37,50,70],[0,19,39,48,67],[14,23,-1,58,63],[11,24,38,45,69],[4,26,35,47,71]],[[9,25,43,56,68],[2,29,36,46,66],[6,22,-1,54,61],[10,21,30,53,73],[3,16,42,51,62]],[[12,18,32,55,72],[8,27,41,49,74],[1,28,-1,57,60],[5,20,33,52,65],[7,15,40,59,64]]],[[[7,24,36,59,72],[3,22,35,53,67],[12,25,-1,48,65],[4,20,42,45,68],[0,29,33,58,71]],[[5,28,43,47,70],[9,15,31,57,74],[8,27,-1,52,66],[1,17,39,51,69],[11,21,32,50,64]],[[13,18,38,55,60],[6,23,41,54,73],[14,19,-1,49,62],[2,26,30,46,61],[10,16,34,56,63]]],[[[8,26,30,57,74],[9,20,38,59,63],[3,22,-1,50,73],[4,18,34,46,70],[12,15,39,52,65]],[[0,29,40,45,62],[2,27,44,55,66],[14,25,-1,47,71],[11,19,35,58,67],[7,21,33,54,69]],[[6,24,41,53,68],[13,28,36,51,72],[10,17,-1,48,60],[1,23,42,56,64],[5,16,32,49,61]]],[[[11,28,36,59,74],[6,19,34,47,64],[10,26,-1,57,65],[2,21,41,46,72],[14,24,38,55,63]],[[1,17,35,52,67],[4,15,39,50,71],[9,29,-1,48,73],[5,16,30,58,66],[8,27,43,53,60]],[[12,25,42,49,69],[13,18,37,54,61],[7,22,-1,45,62],[3,20,44,56,68],[0,23,40,51,70]]],[[[7,22,43,46,69],[1,27,32,59,70],[8,15,-1,47,72],[12,18,44,53,63],[11,28,39,58,60]],[[4,24,38,55,71],[6,26,41,51,66],[14,21,-1,50,73],[9,16,35,52,64],[0,17,30,54,67]],[[5,29,36,45,62],[10,20,34,56,74],[2,19,-1,49,65],[13,25,42,48,61],[3,23,33,57,68]]],[[[8,16,41,51,65],[6,23,42,52,72],[14,18,-1,47,67],[12,29,43,56,64],[2,25,32,53,73]],[[0,19,34,46,68],[5,15,44,45,74],[4,26,-1,48,69],[3,20,40,54,62],[7,21,38,59,66]],[[11,17,33,57,63],[10,27,36,58,60],[13,22,-1,49,71],[9,24,37,55,70],[1,28,39,50,61]]],[[[1,25,42,56,61],[7,23,38,48,62],[6,20,-1,58,72],[11,15,41,49,69],[9,17,43,54,65]],[[12,18,30,57,71],[2,16,31,52,70],[3,29,-1,50,73],[0,19,33,55,64],[5,22,34,51,67]],[[14,27,32,45,60],[4,28,44,59,74],[13,21,-1,53,68],[10,24,36,46,66],[8,26,40,47,63]]],[[[8,19,40,59,73],[7,27,32,55,71],[5,16,-1,58,69],[12,17,37,47,64],[4,18,39,54,61]],[[13,29,41,57,72],[3,24,43,46,68],[14,21,-1,52,74],[11,20,42,45,65],[10,25,33,49,63]],[[2,28,44,51,70],[6,22,36,48,62],[9,26,-1,56,67],[0,15,31,53,66],[1,23,34,50,60]]],[[[1,17,34,52,68],[7,18,33,50,72],[3,19,-1,49,65],[9,27,43,59,70],[12,28,35,56,69]],[[10,25,31,57,73],[0,15,39,54,66],[5,22,-1,53,62],[8,21,42,46,60],[4,23,37,48,64]],[[6,24,40,55,63],[13,16,44,51,74],[2,29,-1,45,71],[14,26,38,58,61],[11,20,30,47,67]]],[[[7,24,37,51,66],[13,28,39,55,64],[5,19,-1,47,71],[10,25,34,45,69],[6,17,41,46,72]],[[4,23,32,58,62],[9,21,31,48,68],[1,29,-1,50,70],[8,26,42,59,65],[2,16,43,52,67]],[[0,22,36,56,61],[3,27,38,49,60],[14,15,-1,53,63],[12,20,40,54,73],[11,18,30,57,74]]],[[[1,25,43,47,66],[10,24,39,55,63],[6,19,-1,54,69],[12,21,34,50,65],[7,22,37,58,60]],[[5,18,33,51,71],[14,29,38,49,72],[13,15,-1,56,70],[0,27,31,57,74],[11,20,41,53,64]],[[3,23,44,52,62],[4,28,36,48,61],[2,26,-1,46,68],[8,16,40,45,73],[9,17,42,59,67]]],[[[0,20,42,49,63],[11,25,37,46,74],[13,23,-1,48,71],[2,28,36,45,70],[9,18,32,56,65]],[[5,21,38,53,67],[10,16,35,57,72],[6,15,-1,52,73],[12,26,39,59,68],[7,27,44,50,61]],[[4,17,41,55,60],[1,22,31,54,69],[3,24,-1,58,64],[8,29,34,51,66],[14,19,33,47,62]]],[[[9,27,39,59,62],[14,26,40,45,65],[12,20,-1,52,74],[0,17,32,53,63],[7,25,41,55,70]],[[2,29,37,51,61],[4,28,35,56,67],[11,15,-1,50,73],[5,16,30,47,60],[3,19,34,58,71]],[[8,21,33,54,72],[1,22,42,48,69],[10,18,-1,46,68],[6,23,43,49,66],[13,24,44,57,64]]],[[[1,18,38,49,72],[2,26,37,54,70],[10,23,-1,51,66],[7,27,35,48,62],[3,25,36,56,71]],[[8,21,32,55,64],[13,15,44,47,65],[5,24,-1,50,69],[14,16,41,46,68],[6,17,34,57,63]],[[12,28,40,52,73],[11,29,42,58,60],[9,22,-1,59,61],[4,20,30,53,74],[0,19,43,45,67]]],[[[0,24,44,53,69],[1,20,42,52,72],[12,15,-1,51,66],[14,21,38,55,68],[8,27,30,56,63]],[[7,28,36,48,60],[5,19,39,58,74],[11,18,-1,57,67],[4,22,35,46,61],[13,29,31,50,62]],[[9,25,43,45,70],[10,23,32,47,65],[6,17,-1,49,71],[3,16,34,54,64],[2,26,33,59,73]]],[[[2,28,38,55,64],[0,22,33,45,74],[11,21,-1,46,68],[1,29,35,54,61],[6,23,30,58,63]],[[10,27,43,50,66],[13,24,37,53,72],[4,19,-1,59,60],[14,26,40,57,73],[7,25,31,51,69]],[[3,20,36,52,71],[5,18,34,47,67],[12,15,-1,49,62],[8,16,32,48,65],[9,17,41,56,70]]],[[[7,23,35,52,65],[4,18,42,55,62],[6,22,-1,48,63],[2,25,41,58,66],[10,16,37,51,67]],[[1,21,44,45,61],[0,24,36,46,73],[5,19,-1,50,69],[11,29,43,49,72],[12,28,32,53,64]],[[9,26,33,47,74],[13,27,30,56,70],[8,20,-1,54,60],[14,17,38,59,71],[3,15,39,57,68]]],[[[6,23,40,56,60],[2,28,43,49,63],[0,18,-1,51,72],[1,15,30,45,65],[10,19,37,54,69]],[[9,27,44,48,66],[5,21,35,47,73],[7,26,-1,53,68],[14,22,39,57,67],[8,29,36,55,70]],[[13,24,32,46,61],[12,25,34,58,62],[4,20,-1,52,64],[3,16,31,50,74],[11,17,33,59,71]]],[[[9,18,40,53,73],[13,27,34,50,70],[14,28,-1,48,61],[3,22,41,45,63],[5,25,39,51,74]],[[0,23,44,59,71],[4,19,43,58,64],[2,29,-1,47,68],[10,26,33,46,65],[8,24,42,56,62]],[[1,20,31,55,60],[7,15,35,52,69],[12,21,-1,57,67],[11,16,30,49,66],[6,17,37,54,72]]],[[[6,19,37,45,65],[10,28,39,58,74],[13,16,-1,56,68],[9,24,36,49,64],[7,25,34,48,60]],[[4,17,35,46,72],[14,22,43,50,63],[12,23,-1,54,61],[11,21,41,47,70],[2,27,33,53,62]],[[8,26,30,59,71],[5,15,42,51,66],[0,20,-1,55,73],[1,29,32,52,69],[3,18,31,57,67]]],[[[7,19,39,55,71],[13,22,35,46,72],[2,21,-1,45,60],[10,26,31,49,67],[8,29,42,59,61]],[[12,16,32,51,74],[1,23,34,52,68],[11,17,-1,56,66],[0,24,37,48,64],[3,28,43,58,73]],[[6,18,33,54,63],[5,15,40,50,62],[14,25,-1,47,69],[9,20,44,53,70],[4,27,30,57,65]]]],"order":[14,61,37,50,33,63,24,59,46,41,40,19,34,12,51,69,10,60,72,58,52,67,8,68,73,32,6,31,66,39,20,42,22,15,71,65,57,27,11,64,1,13,30,56,47,3,0,28,74,16,23,36,17,48,35,25,2,5,21,43,62,53,38,7,44,49,54,45,4,18,29,26,55,70,9]};
+const CATS=DATA.cats, SHEETS=DATA.sheets, NS=SHEETS.length, ORDER=DATA.order;
+const S=CATS.flatMap((c,ci)=>c.s.map((x,j)=>({id:ci*15+j,ci,t:x[0],a:x[1],sp:x[2],dur:x[3]})));
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const LET='ABC', KEY='jmbT', AKEY='jmbT-auth';
+const $=id=>document.getElementById(id);
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+
+const st=ls.get(KEY)||{};
+let played=Array.isArray(st.played)?st.played.filter(x=>Number.isInteger(x)&&x>=0&&x<75):[], phase=[0,1,2].includes(st.phase)?st.phase:0, teams=Number.isInteger(st.teams)&&st.teams>0?Math.min(st.teams,NS):Math.min(DATA.players||NS,NS);
+let pos=Number.isInteger(st.pos)&&st.pos>=0&&st.pos<75?st.pos:0, sek=[25,35,45].includes(st.sek)?st.sek:35, chorus=st.chorus!==false;
+const save=()=>ls.set(KEY,{played,phase,teams,pos,sek,chorus});
+const isHit=id=>id===-1||played.includes(id);
+const rowsDone=c=>c.filter(row=>row.every(isHit)).length;
+const need=[1,2,5];
+
+// ---------- sheets ----------
+const catTiles=()=>CATS.map((k,ci)=>`<div class="lt k${ci}"><span class="L">${k.l}</span><small>${esc(k.k||k.n)}</small></div>`).join('');
+const cardHTML=(si,k,mark)=>{const c=SHEETS[si][k];
+ const cells=c.flat().map(id=>id===-1?`<div class="c free${mark?' hit':''}"><b>Fri</b></div>`:`<div class="c${mark&&played.includes(id)?' hit':''}"><b>${esc(S[id].t)}</b><i>${esc(S[id].a)}</i></div>`).join('');
+ const r=mark?rowsDone(c):0;
+ return `<div class="bc${mark?' mini':''}"><div class="bt">Brett ${si+1}${LET[k]}${mark?` · <span class="${r>=need[phase]?'ok':'mut'}">${r===5?'fullt brett':r+' hel'+(r===1?'':'e')+' rad'+(r===1?'':'er')}</span>`:''}</div><div class="g">${catTiles()}${cells}</div></div>`};
+const infoHTML=si=>`<div class="info"><span class="L logo">Julemusikkbingo</span><div class="arknr">Ark ${si+1}</div><div class="navn">Navn:<span></span></div>
+ <ul>${CATS.map((k,ci)=>`<li><span class="L" style="color:${['var(--red)','var(--pine)','#b07a0c','var(--red)','var(--pine)'][ci]}">${k.l}</span><span>${esc(k.n)}</span></li>`).join('')}</ul>
+ <p class="rule">Hver sang står i kolonnen for sin kategori. Midten er gratis. Først én hel vannrett rad, så to rader på samme brett, til slutt fullt brett. Rop BINGO og arknummeret.</p></div>`;
+const sheetHTML=si=>`<article class="sheet">${[0,1,2].map(k=>cardHTML(si,k,false)).join('')}${infoHTML(si)}</article>`;
+// shrink each title until it fits its square: no word wider than the box, no text below it
+const fitCells=()=>document.querySelectorAll('.sheet .c:not(.free)').forEach(c=>{const b=c.querySelector('b');
+ for(const pt of [9.5,9,8.5,8,7.5,7,6.6,6.2]){b.style.fontSize=pt+'pt';b.style.overflowWrap='normal';if(b.scrollWidth<=b.clientWidth+.5&&c.scrollHeight<=c.clientHeight+.5)return}
+ b.style.overflowWrap='anywhere'});
+$('sheets').innerHTML=SHEETS.map((_,i)=>sheetHTML(i)).join('');
+fitCells();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fitCells();document.documentElement.dataset.fitted='1'});
+$('catlist').innerHTML=CATS.map((k,ci)=>`<div class="cat k${ci}"><span class="L">${k.l}</span><div>${esc(k.n)}</div></div>`).join('');
+document.querySelectorAll('.nsheets').forEach(e=>e.textContent=NS);
+$('say').innerHTML=`<p>Alle har hvert sitt ark med tre bingobrett. Bokstavene er kategorier: ${CATS.map(k=>`<b>${k.l}</b> er ${esc(k.n.charAt(0).toLowerCase()+k.n.slice(1))}`).join(', ')}.</p>
+ <p>Jeg spiller et halvt minutt av hver sang og sier ikke hva den heter. Kjenner dere den igjen, kryss den av på det brettet der den står. Midten er gratis.</p>
+ <p>Først spiller vi om én hel vannrett rad, så to rader på samme brett, til slutt fullt brett. Rop BINGO og arknummeret, så sjekker jeg. Får to bingo på samme sang, deler de premien eller tar en omkamp på neste sang.</p>`;
+
+// ---------- host board ----------
+const q=$('q');
+const renderSongs=()=>{const f=q.value.trim().toLowerCase();
+ $('cols').innerHTML=CATS.map((c,ci)=>{const items=S.filter(s=>s.ci===ci&&(!f||(s.t+' '+s.a).toLowerCase().includes(f)));
+  return items.length?`<div class="col"><h3><span class="L">${c.l}</span>${esc(c.n)}</h3>${items.map(s=>`<button class="song" data-id="${s.id}" aria-pressed="${played.includes(s.id)}"><div>${esc(s.t)}<span>${esc(s.a)}</span></div></button>`).join('')}</div>`:''}).join('')||'<p class="mut">Ingen sang matcher søket.</p>'};
+const winners=()=>{const w=[];for(let si=0;si<teams;si++)SHEETS[si].forEach((c,k)=>{if(rowsDone(c)>=need[phase])w.push(`ark ${si+1} (brett ${si+1}${LET[k]})`)});return w};
+const renderSide=()=>{$('count').textContent=`${played.length} av 75`;
+ const last=played.slice(-3).reverse().map(id=>esc(S[id].t));
+ $('last').innerHTML=last.length?'Sist spilt: '+last.join(' · '):'Ingen sanger spilt ennå.';
+ document.querySelectorAll('#phase button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===phase)));
+ $('teams').value=teams;
+ const w=winners();
+ $('who').innerHTML=w.length?`<span class="ok">Har bingo nå: ${w.join(', ')}</span>`:'<span class="mut">Ingen har dette ennå.</span>'};
+const renderCheck=()=>{const n=+$('chk').value,res=$('res');
+ if(!n){res.innerHTML='';return}
+ if(!Number.isInteger(n)||n<1||n>NS){res.innerHTML=`<p class="no">Arkene går fra 1 til ${NS}.</p>`;return}
+ const best=Math.max(...SHEETS[n-1].map(rowsDone)),ok=best>=need[phase];
+ res.innerHTML=`<p class="${ok?'ok':'no'}">${ok?'BINGO! Ark '+n+' har det vi spiller om.':'Ikke ennå. Ark '+n+' mangler fortsatt.'}</p>`+[0,1,2].map(k=>cardHTML(n-1,k,true)).join('')};
+const all=()=>{renderSongs();renderSide();renderCheck()};
+$('cols').addEventListener('click',e=>{const b=e.target.closest('.song');if(!b)return;const id=+b.dataset.id;
+ played=played.includes(id)?played.filter(x=>x!==id):[...played,id];autoAt.delete(id);save();all()});
+q.addEventListener('input',renderSongs);
+$('undo').addEventListener('click',()=>{played=played.slice(0,-1);save();all()});
+$('phase').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;phase=+b.dataset.p;save();all()});
+$('teams').addEventListener('change',e=>{const v=Math.round(+e.target.value);teams=v>=1?Math.min(v,NS):NS;save();all()});
+$('chkb').addEventListener('click',renderCheck);
+$('chk').addEventListener('keydown',e=>{if(e.key==='Enter')renderCheck()});
+$('reset').addEventListener('click',()=>{$('resetq').innerHTML='Sikker? <button class="btn" id="ry">Ja, nullstill</button> <button class="btn ghost" id="rn">Nei</button>'});
+$('resetq').addEventListener('click',e=>{if(e.target.id==='ry'){stopAll();played=[];phase=0;pos=0;P.idx=-1;P.target=0;save();all();renderDeck()}
+ if(e.target.id==='ry'||e.target.id==='rn')$('resetq').innerHTML=''});
+
+// ---------- Spotify login (PKCE, no secret) ----------
+const CID=DATA.clientId, REDIR=location.origin+location.pathname.replace(/index\.html$/,'');
+const SCOPES='streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+let auth=ls.get(AKEY);
+async function login(){
+ if(!CID){status('Siden mangler Spotify-oppsett (Client ID). Si fra til den som laget siden.',true);return}
+ const ver=b64u(crypto.getRandomValues(new Uint8Array(48)));
+ const chal=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
+ try{sessionStorage.setItem('jmbT-pkce',ver);sessionStorage.setItem('jmbT-back',location.hash||'#spill')}catch(e){}
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:CID,scope:SCOPES,redirect_uri:REDIR,code_challenge_method:'S256',code_challenge:chal});
+}
+async function tokenCall(body){
+ const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:CID,...body})});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||!j.access_token)throw new Error(j.error_description||j.error||('HTTP '+r.status));
+ auth={at:j.access_token,rt:j.refresh_token||auth?.rt,exp:Date.now()+j.expires_in*1000};ls.set(AKEY,auth);return auth.at;
+}
+let refreshing=null;
+async function token(){
+ if(!auth)throw new Error('ikke logget inn');
+ if(Date.now()<auth.exp-90000)return auth.at;
+ refreshing=refreshing||tokenCall({grant_type:'refresh_token',refresh_token:auth.rt}).finally(()=>{refreshing=null});
+ return refreshing;
+}
+function logout(){ls.del(AKEY);auth=null;try{P.player&&P.player.disconnect()}catch(e){}P.player=null;P.dev=null;P.ready=false;renderDeck();renderLogin()}
+async function handleRedirect(){
+ const u=new URLSearchParams(location.search);
+ if(!u.has('code')&&!u.has('error'))return;
+ let back='#spill';try{back=sessionStorage.getItem('jmbT-back')||'#spill'}catch(e){}
+ history.replaceState(null,'',REDIR+back);
+ if(u.get('error')){status(u.get('error')==='access_denied'?'Du trykket «Avbryt» hos Spotify. Logg inn igjen og trykk «Godta».':'Spotify-innloggingen feilet: '+u.get('error'),true);return}
+ let ver=null;try{ver=sessionStorage.getItem('jmbT-pkce')}catch(e){}
+ if(!ver){status('Innloggingen ble avbrutt. Prøv igjen.',true);return}
+ try{await tokenCall({grant_type:'authorization_code',code:u.get('code'),redirect_uri:REDIR,code_verifier:ver})}
+ catch(e){status('Spotify-innloggingen feilet ('+e.message+'). Prøv igjen.',true)}
+}
+async function api(method,path,body,retry=true){
+ const r=await fetch('https://api.spotify.com/v1'+path,{method,headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+ if(r.status===401&&retry){auth.exp=0;return api(method,path,body,false)}
+ if(!r.ok){const j=await r.json().catch(()=>({}));const e=new Error(j.error?.message||('HTTP '+r.status));e.status=r.status;throw e}
+ return r.status===204?null:r.json().catch(()=>null);
+}
+
+// ---------- player ----------
+// One rule for every button: a press changes what the deck shows at once. Next/Back move a target;
+// one runner walks to the latest target, so several quick presses land exactly where they say.
+const P={gen:0,player:null,dev:null,ready:false,idx:-1,target:pos,state:'idle',left:sek,vol:0,running:false,wantPause:false,quick:true,startSec:0,lastPos:0,lastT:0,fadeTok:0,wake:null};
+const autoAt=new Map(); // song id -> time it was ticked by the player
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const startPos=d=>chorus?Math.max(0,Math.min(Math.min(50,Math.max(20,Math.round(d*.22))),d-sek-5)):0;
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+let lastWarn='';
+function status(msg,warn){const e=$('pSt');e.textContent=msg||'';e.classList.toggle('warn',!!warn);lastWarn=warn?msg:'';const f=$('fLoginSt');if(f)f.textContent=lastWarn||(auth?(P.ready?'Klar. Musikken kommer fra denne nettleseren.':'Kobler til Spotify …'):'')}
+async function setVol(v){P.vol=Math.max(0,Math.min(1,v));try{await P.player.setVolume(Math.max(P.vol,0.0001))}catch(e){}}
+async function fade(to,secs,stop){const tok=++P.fadeTok,from=P.vol,n=Math.max(4,Math.round(secs*20));
+ for(let i=1;i<=n;i++){if(tok!==P.fadeTok||(stop&&stop()))return false;await setVol(from+(to-from)*i/n);await sleep(secs*1000/n)}return true}
+function ensureSDK(){
+ if(!auth||P.player)return;
+ const init=()=>{
+  const pl=new Spotify.Player({name:'Julemusikkbingo',getOAuthToken:cb=>{token().then(cb).catch(()=>{status('Innloggingen har gått ut. Logg inn igjen.',true);renderLogin()})},volume:0.0001});
+  P.player=pl;
+  pl.addListener('ready',async({device_id})=>{P.dev=device_id;P.ready=true;status('Klar. Musikken kommer fra denne nettleseren.');renderDeck();renderLogin()});
+  pl.addListener('not_ready',()=>{P.ready=false;status('Mistet kontakten med Spotify. Sjekk nettet, så kobler siden seg til igjen.',true);renderDeck()});
+  pl.addListener('initialization_error',()=>status('Denne nettleseren kan ikke spille av fra Spotify. Bruk Chrome eller Edge på en datamaskin.',true));
+  pl.addListener('authentication_error',()=>{status('Spotify godtok ikke innloggingen. Logg inn igjen.',true);logout()});
+  pl.addListener('account_error',()=>status('Kontoen må ha Spotify Premium for å spille av her.',true));
+  pl.addListener('playback_error',e=>status('Spotify hadde et problem med avspillingen'+(e?.message?': '+e.message:'')+'. Trykk Spill for å prøve igjen.',true));
+  pl.addListener('autoplay_failed',()=>{status('Nettleseren stoppet lyden. Trykk Spill.',true)});
+  pl.addListener('player_state_changed',onState);
+  pl.connect();
+ };
+ if(window.Spotify&&window.Spotify.Player){init();return}
+ window.onSpotifyWebPlaybackSDKReady=init;
+ const s=document.createElement('script');s.src='https://sdk.scdn.co/spotify-player.js';s.onerror=()=>status('Fikk ikke lastet Spotify-spilleren. Sjekk nettet og last siden på nytt.',true);document.head.appendChild(s);
+}
+const trackMatches=(st,song)=>{const t=st?.track_window?.current_track;if(!t)return false;
+ return t.id===song.sp||t.linked_from?.id===song.sp||t.uri==='spotify:track:'+song.sp};
+// start one song and wait until Spotify really plays exactly that song
+async function load(i){
+ const song=S[ORDER[i]],ss=startPos(song.dur);
+ await setVol(0);
+ try{await api('PUT','/me/player/play?device_id='+encodeURIComponent(P.dev),{uris:['spotify:track:'+song.sp],position_ms:ss*1000})}
+ catch(e){if(e.status===404){P.ready=false;status('Spotify fant ikke denne nettleseren. Last siden på nytt.',true)}else status('Spotify svarte: '+e.message,true);return null}
+ for(let k=0;k<70;k++){await sleep(150);
+  if(P.target!==i)return 'moved';
+  const s=await P.player.getCurrentState().catch(()=>null);
+  if(s&&!s.paused&&trackMatches(s,song)){
+   if(ss>0&&s.position<ss*1000-3000){await P.player.seek(ss*1000).catch(()=>{})}
+   return {ss};
+  }
+ }
+ return null;
+}
+function tick(i){const id=ORDER[i];if(!played.includes(id)){played.push(id);autoAt.set(id,Date.now())}save();all()}
+async function run(){
+ if(P.running)return;P.running=true;const gen=P.gen;
+ try{
+  while((P.target!==P.idx||P.retry)&&gen===P.gen){
+   P.retry=false;const t=P.target;
+   // leaving a song that had barely started (a wrong press): take its tick back
+   if(P.idx>=0&&t<P.idx){const id=ORDER[P.idx];if(autoAt.has(id)&&Date.now()-autoAt.get(id)<8000){played=played.filter(x=>x!==id);autoAt.delete(id);save();all()}}
+   if(P.state==='playing'||P.state==='loading')await fade(0,P.quick?.5:2.5);
+   P.state='loading';renderDeck();
+   if(P.quick){await sleep(350);if(P.target!==t)continue} // let a burst of presses settle first
+   const r=await load(t);
+   if(gen!==P.gen){try{await P.player.pause()}catch(e){}break}
+   if(r==='moved')continue;
+   if(!r){P.state='error';P.idx=t;pos=t;save();try{await P.player.pause()}catch(e){}
+    status(`Spotify ville ikke spille «${S[ORDER[t]].t}». Trykk Spill for å prøve igjen, eller Neste for å hoppe over.`,true);break}
+   P.idx=t;pos=t;P.startSec=r.ss;P.lastPos=r.ss*1000;P.lastT=performance.now();P.left=sek;save();tick(t);
+   if(P.wantPause){P.wantPause=false;try{await P.player.pause()}catch(e){}P.state='paused';status('Pause. Trykk Fortsett.');break}
+   P.state='playing';status('');renderDeck();
+   await fade(1,1.2,()=>P.target!==t||gen!==P.gen);
+  }
+ }finally{P.running=false;P.quick=true;renderDeck()}
+}
+let checkT=null;
+function onState(s){
+ if(s&&!s.loading){P.lastPos=s.position;P.lastT=performance.now()}
+ if(P.running||P.idx<0||P.state!=='playing'||checkT)return;
+ const song=S[ORDER[P.idx]];
+ if(s&&(s.loading||(!s.paused&&trackMatches(s,song))))return;
+ // something looks off: look again in 1.5 s before saying so (never skip on our own)
+ checkT=setTimeout(async()=>{checkT=null;if(P.running||P.state!=='playing')return;
+  const c=await P.player.getCurrentState().catch(()=>null);
+  if(c&&!c.paused&&trackMatches(c,song))return;
+  if(curPos()>song.dur-6){P.target=P.idx+1;P.quick=false;if(P.idx<74)run();return} // the song simply ended
+  P.state='paused';
+  status(!c?'Avspillingen ble flyttet til en annen enhet. Trykk Fortsett for å hente den hit.':c.paused?'Spotify stoppet sangen. Trykk Fortsett.':'Spotify spiller noe annet (fra en annen enhet?). Trykk Fortsett.',true);renderDeck()},1500);
+}
+async function pauseNow(){P.state='pausing';renderDeck();if(!await fade(0,.6))return;try{await P.player.pause()}catch(e){}P.state='paused';status('Pause. Trykk Fortsett når dere er klare.');renderDeck()}
+async function resumeNow(){
+ const song=S[ORDER[P.idx]];
+ P.state='resuming';renderDeck();
+ const s=await P.player.getCurrentState().catch(()=>null);
+ if(!s||!trackMatches(s,song)){P.state='idle';P.retry=true;P.target=P.idx;P.idx=P.idx;status('');return run()}
+ try{await setVol(0);await P.player.resume()}catch(e){}
+ P.state='playing';status('');renderDeck();await fade(1,.8);
+}
+function stopAll(){P.gen++;P.fadeTok++;P.wantPause=false;if(P.player){P.player.pause().catch(()=>{})}P.state='idle';renderDeck()}
+const canPlay=()=>{if(!auth){login();return false}if(!P.ready){status('Kobler til Spotify … vent et øyeblikk og trykk igjen.',true);ensureSDK();return false}return true};
+async function wakeLock(){try{if('wakeLock' in navigator&&!P.wake)P.wake=await navigator.wakeLock.request('screen');P.wake?.addEventListener('release',()=>{P.wake=null})}catch(e){}}
+function cmdPlay(){
+ if(!canPlay())return;
+ try{P.player.activateElement()}catch(e){}
+ wakeLock();
+ if(P.state==='playing')return pauseNow();
+ if(P.state==='paused')return resumeNow();
+ if(P.state==='loading'){P.wantPause=!P.wantPause;renderDeck();return}
+ if(P.state==='pausing'||P.state==='resuming')return; // a second press while it fades does nothing
+ if(P.state==='done'){status('Alle 75 sangene er spilt.');return}
+ P.wantPause=false;P.target=P.state==='error'||P.idx<0?(P.idx<0?pos:P.idx):P.idx;P.retry=true;run();
+}
+function cmdMove(d){
+ if(!canPlay()||P.state==='pausing'||P.state==='resuming')return;
+ const t=Math.max(0,Math.min(74,(P.running?P.target:(P.idx<0?pos:P.idx))+d));
+ if(!P.running&&t===P.idx&&P.state!=='error')return;
+ P.target=t;P.quick=true;P.wantPause=false;status('');renderDeck();run();
+}
+function cmdMore(){if(P.state!=='playing'&&P.state!=='paused')return;const song=S[ORDER[P.idx]];const room=song.dur-curPos()-4;P.left=Math.max(P.left,Math.min(P.left+15,room));renderDeck()}
+async function cmdAgain(){if(P.idx<0||P.running||!['playing','paused'].includes(P.state))return;
+ P.state='resuming';renderDeck();await fade(0,.4);try{await P.player.seek(0);await P.player.resume()}catch(e){}P.lastPos=0;P.lastT=performance.now();P.left=sek;P.state='playing';status('');renderDeck();await fade(1,1)}
+const curPos=()=>(P.lastPos+(P.state==='playing'?performance.now()-P.lastT:0))/1000;
+
+// the deck: what is playing, what a press will do
+function renderDeck(){
+ const shown=P.running?P.target:(P.idx<0?pos:P.idx),song=S[ORDER[shown]];
+ $('pNr').textContent=`Sang ${shown+1} av 75${P.running&&P.target!==P.idx?' · går dit nå':''}`;
+ $('pT').textContent=song.t;$('pA').textContent=song.a;
+ const label={idle:P.idx<0&&pos===0?'Spill':'Spill',playing:'Pause',pausing:'Pause …',paused:'Fortsett',resuming:'Fortsett …',loading:P.wantPause?'Pause etter start':'Starter …',error:'Prøv igjen',done:'Ferdig'}[P.state]||'Spill';
+ $('pPlay').textContent=auth?label:'Logg inn med Spotify';
+ $('pPlay').disabled=P.state==='pausing'||P.state==='resuming';
+ const busy=P.state==='pausing'||P.state==='resuming';
+ $('pPrev').disabled=!auth||busy||shown<=0;$('pNext').disabled=!auth||busy||shown>=74;
+ $('pMore').disabled=$('pAgain').disabled=!(P.state==='playing'||P.state==='paused')||P.running;
+ if(P.state==='playing'||P.state==='paused'){$('pLeft').textContent=`${Math.max(0,Math.ceil(P.left))} sek igjen · starter på ${mmss(P.startSec)}`;$('pBar').style.width=Math.min(100,100*(1-P.left/Math.max(sek,P.left)))+'%'}
+ else{$('pLeft').textContent=P.state==='loading'?'Henter sangen fra Spotify …':(P.idx<0&&pos>0?`Fortsetter på sang ${pos+1}.`:'');$('pBar').style.width='0'}
+ document.querySelectorAll('#pSek button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===sek)));
+ $('pChorus').checked=chorus;$('pOut').hidden=!auth;
+}
+function renderLogin(){const b=$('fLogin'),s=$('fLoginSt');
+ s.textContent=lastWarn||(auth?(P.ready?'Klar. Musikken kommer fra denne nettleseren.':'Kobler til Spotify …'):'');
+ b.textContent=auth?'Logget inn':'Logg inn med Spotify';b.disabled=!!auth;
+ renderDeck()}
+// the clock: each song plays for its seconds, then fades out and the next one starts
+let lastTick=performance.now();
+setInterval(async()=>{const now=performance.now(),dt=(now-lastTick)/1000;lastTick=now;
+ if(P.state!=='playing'||P.running)return;
+ P.left-=dt;renderDeck();
+ if(P.left>0)return;
+ if(P.idx>=74){P.state='pausing';await fade(0,2.5);try{await P.player.pause()}catch(e){}P.state='done';status('Alle 75 sangene er spilt. God jul!');renderDeck();return}
+ P.target=P.idx+1;P.quick=false;run();
+},250);
+
+$('pPlay').addEventListener('click',cmdPlay);
+$('pNext').addEventListener('click',()=>cmdMove(1));
+$('pPrev').addEventListener('click',()=>cmdMove(-1));
+$('pMore').addEventListener('click',cmdMore);
+$('pAgain').addEventListener('click',cmdAgain);
+$('pOut').addEventListener('click',logout);
+$('fLogin').addEventListener('click',login);
+$('pSek').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sek=+b.dataset.s;save();renderDeck()});
+$('pChorus').addEventListener('change',e=>{chorus=e.target.checked;save()});
+document.addEventListener('keyup',e=>{if(e.key===' '&&e.target.tagName==='BUTTON')e.preventDefault()});
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!$('v-spill').classList.contains('on'))return;
+ if(e.key===' '){e.preventDefault();cmdPlay()}
+ else if(e.key==='ArrowRight'||e.key==='n'){e.preventDefault();cmdMove(1)}
+ else if(e.key==='ArrowLeft'||e.key==='b'){e.preventDefault();cmdMove(-1)}
+ else if(e.key==='+')cmdMore();
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&P.state==='playing')wakeLock()});
+
+const views=['forbered','ark','spill','regler'];
+const show=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'forbered';
+ document.querySelectorAll('.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.v===v)))};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v;show()}});
+window.addEventListener('hashchange',show);
+window.__jmb={S,SHEETS,ORDER,rowsDone,setPlayed:p=>{played=p;all()},winners,need,P,startPos};
+handleRedirect().then(()=>{show();renderLogin();ensureSDK()});
+show();all();renderDeck();renderLogin();
+}
+</script>
+</body>
+</html>
