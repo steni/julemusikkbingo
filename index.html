@@ -77,7 +77,8 @@ kbd{font:600 14px Figtree,sans-serif;border:1px solid var(--line);border-bottom-
 .song span{color:var(--mut);font-size:13px;display:block}
 .song[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}.song[aria-pressed=true] span{color:#d7ecdf}
 .song::before{content:"";flex:none;width:16px;height:16px;border:2px solid currentColor;border-radius:4px;margin-top:2px}
-.song[aria-pressed=true]::before{background:#fff}
+.song::before{display:flex;align-items:center;justify-content:center;font:900 13px/1 Figtree,sans-serif}
+.song[aria-pressed=true]::before{content:"\2713";background:#fff;border-color:#fff;color:var(--pine)}
 .side{position:sticky;top:12px;display:grid;gap:18px}
 .box{border:1px solid var(--line);border-radius:14px;padding:16px}
 .big{font:800 clamp(28px,4vw,40px)/1 Figtree,sans-serif}
@@ -470,7 +471,7 @@ function renderDeck(){
  const busy=P.state==='pausing'||P.state==='resuming';
  $('pPrev').disabled=!auth||busy||shown<=0;$('pNext').disabled=!auth||busy||shown>=74;
  $('pMore').disabled=$('pAgain').disabled=!(P.state==='playing'||P.state==='paused')||P.running;
- if(P.state==='playing'||P.state==='paused'){$('pLeft').textContent=`${Math.max(0,Math.ceil(P.left))} sek igjen · starter på ${mmss(P.startSec)}`;$('pBar').style.width=Math.min(100,100*(1-P.left/Math.max(sek,P.left)))+'%'}
+ if(['playing','paused','pausing','resuming'].includes(P.state)){$('pLeft').textContent=`${Math.max(0,Math.ceil(P.left))} sek igjen · starter på ${mmss(P.startSec)}`;$('pBar').style.width=Math.min(100,100*(1-P.left/Math.max(sek,P.left)))+'%'}
  else{$('pLeft').textContent=P.state==='loading'?'Henter sangen fra Spotify …':(P.idx<0&&pos>0?`Fortsetter på sang ${pos+1}.`:'');$('pBar').style.width='0'}
  document.querySelectorAll('#pSek button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===sek)));
  $('pChorus').checked=chorus;$('pOut').hidden=!auth;
