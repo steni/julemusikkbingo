@@ -1,0 +1,123 @@
+{
+ "name": "Julemusikkbingo",
+ "theme": "jul",
+ "tagline": "Fem kategorier, én per bokstav. 75 julesanger.",
+ "hints": [
+  "fra Love Actually",
+  "fra Tre nøtter til Askepott"
+ ],
+ "farewell": "God jul!",
+ "sheets": 35,
+ "players": [
+  20,
+  25,
+  30
+ ],
+ "categories": [
+  {
+   "name": "Norske juleklassikere",
+   "short": "Norsk jul",
+   "songs": [
+    { "title": "Himmel på jord", "artist": "Kurt Nilsen & KORK", "spotify": "0WFyQgDzbQCfJuxcHW4Zrt", "seconds": 215 },
+    { "title": "Home for Christmas", "artist": "Maria Mena", "spotify": "3E0fq2gqsNbQo5paAuEcmc", "seconds": 232 },
+    { "title": "Julekveldsvisa", "artist": "Alf Prøysen", "spotify": "5MLaFMlqnGrHyX2ZzGRilL", "seconds": 181 },
+    { "title": "Hem'att tel jul", "artist": "Vazelina Bilopphøggers", "spotify": "7cbgD4AX5aXPCY3vaydGZu", "seconds": 202 },
+    { "title": "Stjernesludd", "artist": "DumDum Boys", "spotify": "64tnptpzfPvu2b708eewB4", "seconds": 286 },
+    { "title": "Når snøen smelter", "artist": "Astrid S", "spotify": "55Swq5WAY0DqCSqZ7OXRIY", "seconds": 160 },
+    { "title": "Jul i svingen", "artist": "Sissel Kyrkjebø & Odd Nordstoga", "spotify": "3IbcZ1k9A4hNYTek5W8orw", "seconds": 222 },
+    { "title": "Vinter og sne", "artist": "Wenche Myhre", "spotify": "4lHWC6bC93yxQbzL63Qauj", "seconds": 163 },
+    { "title": "En stjerne skinner i natt", "artist": "Oslo Gospel Choir", "spotify": "3KMc0U9VvdfO7prTinQz3T", "seconds": 214 },
+    { "title": "Når himmelen faller ned", "artist": "Anne Grete Preus", "spotify": "5aasUgkPxYhqKcxmNLotmH", "seconds": 233 },
+    { "title": "Stjernestøv", "artist": "Aurora", "spotify": "2g7kOfDm0QfGHICnvJfP0e", "seconds": 198 },
+    { "title": "Snømannen Kalle", "artist": "Dizzie Tunes", "spotify": "6umpifUGqz2Gjnw7i35J51", "seconds": 125 },
+    { "title": "Glade jul", "artist": "Sølvguttene", "spotify": "5OgHQAuvUPpFqMtz4dT0x2", "seconds": 175 },
+    { "title": "Musevisa", "artist": "Alf Prøysen", "spotify": "1WDxAAzaf9GOYFelZYY4AN", "seconds": 181 },
+    { "title": "Nordnorsk julesalme", "artist": "Maria Haukaas Mittet & Oslo Gospel Choir", "spotify": "6Bw5hKNyFd3O1D6ofOdHtO", "seconds": 264 }
+   ]
+  },
+  {
+   "name": "Internasjonale 50- og 60-tallsklassikere",
+   "short": "50- og 60-tallet",
+   "songs": [
+    { "title": "Rockin' Around the Christmas Tree", "artist": "Brenda Lee", "spotify": "2EjXfH91m7f8HiJN1yQg97", "seconds": 126 },
+    { "title": "Jingle Bell Rock", "artist": "Bobby Helms", "spotify": "7vQbuQcyTflfCIOu3Uzzya", "seconds": 131 },
+    { "title": "The Christmas Song", "artist": "Nat King Cole", "spotify": "4PS1e8f2LvuTFgUs1Cn3ON", "seconds": 192 },
+    { "title": "White Christmas", "artist": "Bing Crosby", "spotify": "3XsaSIPWvM61RIFfeb0BBR", "seconds": 184 },
+    { "title": "Let It Snow! Let It Snow! Let It Snow!", "artist": "Dean Martin", "spotify": "1dQPM6NTmRjDHFiXQpwEOi", "seconds": 118 },
+    { "title": "Have Yourself a Merry Little Christmas", "artist": "Frank Sinatra", "spotify": "2FPfeYlrbSBR8PwCU0zaqq", "seconds": 207 },
+    { "title": "Blue Christmas", "artist": "Elvis Presley", "spotify": "3QiAAp20rPC3dcAtKtMaqQ", "seconds": 130 },
+    { "title": "It's the Most Wonderful Time of the Year", "artist": "Andy Williams", "spotify": "5hslUAKq9I9CG2bAulFkHN", "seconds": 153 },
+    { "title": "Sleigh Ride", "artist": "The Ronettes", "spotify": "5ASM6Qjiav2xPe7gRkQMsQ", "seconds": 186 },
+    { "title": "Christmas (Baby Please Come Home)", "artist": "Darlene Love", "spotify": "46pF1zFimM582ss1PrMy68", "seconds": 170 },
+    { "title": "Santa Baby", "artist": "Eartha Kitt", "spotify": "59hKzj0h6ElhQv8rBqvpUz", "seconds": 207 },
+    { "title": "A Holly Jolly Christmas", "artist": "Burl Ives", "spotify": "77khP2fIVhSW23NwxrRluh", "seconds": 136 },
+    { "title": "Run Rudolph Run", "artist": "Chuck Berry", "spotify": "1B7EyrgjmaUxyMSdy4li1m", "seconds": 163 },
+    { "title": "Jingle Bells", "artist": "Frank Sinatra", "spotify": "4HEOgBHRCExyYVeTyrXsnL", "seconds": 121 },
+    { "title": "Santa Claus Is Coming to Town", "artist": "Jackson 5", "spotify": "2QpN1ZVw8eJO5f7WcvUA1k", "seconds": 144 }
+   ]
+  },
+  {
+   "name": "Pop og nostalgi (70-, 80- og 90-tallet)",
+   "short": "70-, 80- og 90-tallet",
+   "songs": [
+    { "title": "Last Christmas", "artist": "Wham!", "spotify": "2FRnf9qhLbvw8fu4IBXx78", "seconds": 263 },
+    { "title": "All I Want for Christmas Is You", "artist": "Mariah Carey", "spotify": "0bYg9bo50gSsH3LtXe2SQn", "seconds": 242 },
+    { "title": "Do They Know It's Christmas?", "artist": "Band Aid", "spotify": "4Yg2w0P29BBBMixyeNjDtj", "seconds": 223 },
+    { "title": "Happy Xmas (War Is Over)", "artist": "John Lennon & Yoko Ono", "spotify": "27RYrbL6S02LNVhDWVl38b", "seconds": 214 },
+    { "title": "Wonderful Christmastime", "artist": "Paul McCartney", "spotify": "1SV1fxF65n9NhRHp3KlBuu", "seconds": 228 },
+    { "title": "Driving Home for Christmas", "artist": "Chris Rea", "spotify": "0ZoHHROTzwIYeNAHRPedTY", "seconds": 240 },
+    { "title": "Merry Christmas Everyone", "artist": "Shakin' Stevens", "spotify": "2TE4xW3ImvpltVU0cPcKUn", "seconds": 220 },
+    { "title": "Step Into Christmas", "artist": "Elton John", "spotify": "6sBWmE23q6xQHlnEZ8jYPT", "seconds": 272 },
+    { "title": "Merry Xmas Everybody", "artist": "Slade", "spotify": "3noyDtJyrCdjFy2sPTqS8p", "seconds": 224 },
+    { "title": "Feliz Navidad", "artist": "José Feliciano", "spotify": "0oPdaY4dXtc3ZsaG17V972", "seconds": 182 },
+    { "title": "Happy New Year", "artist": "ABBA", "spotify": "4AsvGVDWs16fqIiIdDzyvX", "seconds": 264 },
+    { "title": "O Holy Night", "artist": "Céline Dion", "spotify": "5547x0ZawobhfSeh2QKAca", "seconds": 321 },
+    { "title": "Mistletoe and Wine", "artist": "Cliff Richard", "spotify": "3AgiRs3oxc2dFh0CPUHXJs", "seconds": 245 },
+    { "title": "Do You Hear What I Hear?", "artist": "Whitney Houston", "spotify": "3vIcslpZ6kMlxuYHCA9xfT", "seconds": 212 },
+    { "title": "Stay Another Day", "artist": "East 17", "spotify": "4wYCe9tSmUolNU4WmJKbZy", "seconds": 267 }
+   ]
+  },
+  {
+   "name": "Moderne julehits",
+   "short": "Moderne julehits",
+   "songs": [
+    { "title": "It's Beginning to Look a Lot Like Christmas", "artist": "Michael Bublé", "spotify": "3it2BvJfyhPEWF3kD2TZJ1", "seconds": 207 },
+    { "title": "Snowman", "artist": "Sia", "spotify": "7uoFMmxln0GPXQ0AcCBXRq", "seconds": 166 },
+    { "title": "Santa Tell Me", "artist": "Ariana Grande", "spotify": "0lizgQ7Qw35od7CYaoMBZb", "seconds": 204 },
+    { "title": "Mistletoe", "artist": "Justin Bieber", "spotify": "7xapw9Oy21WpfEcib2ErSA", "seconds": 183 },
+    { "title": "Underneath the Tree", "artist": "Kelly Clarkson", "spotify": "3nAp4IvdMPPWEH9uuXFFV5", "seconds": 230 },
+    { "title": "Merry Christmas", "artist": "Ed Sheeran & Elton John", "spotify": "3bH2Eu9A9ymI4UnGHRmoXg", "seconds": 209 },
+    { "title": "You Make It Feel Like Christmas", "artist": "Gwen Stefani & Blake Shelton", "spotify": "2OQ6a4CfUeYskpTTgyawyJ", "seconds": 157 },
+    { "title": "Bring Me Love", "artist": "John Legend", "spotify": "3KBI0Hji14pyi1ww1B1v55", "seconds": 199 },
+    { "title": "Cozy Little Christmas", "artist": "Katy Perry", "spotify": "02FaKXXL7KUtRc7K0k54tL", "seconds": 183 },
+    { "title": "Christmas Tree Farm", "artist": "Taylor Swift", "spotify": "2mvabkN1i2gLnGAPUVdwek", "seconds": 228 },
+    { "title": "One More Sleep", "artist": "Leona Lewis", "spotify": "78pn8k7RogKo2oxl0DyX6d", "seconds": 240 },
+    { "title": "Christmas Lights", "artist": "Coldplay", "spotify": "4fzyvSu73BhGvi96p2zwjL", "seconds": 242 },
+    { "title": "Santa's Coming for Us", "artist": "Sia", "spotify": "1N1ZpYUJc9fwrqk53FGgWv", "seconds": 207 },
+    { "title": "Mary, Did You Know?", "artist": "Pentatonix", "spotify": "4z8sz6E4YyFuEkv5o7IJni", "seconds": 203 },
+    { "title": "DJ Play a Christmas Song", "artist": "Cher", "spotify": "18uSfZqFBxQFi8CsXOIbhy", "seconds": 209 }
+   ]
+  },
+  {
+   "name": "Film, TV, rock og guilty pleasures",
+   "short": "Film, rock og guilty pleasures",
+   "songs": [
+    { "title": "Fairytale of New York", "artist": "The Pogues & Kirsty MacColl", "spotify": "3VTNVsTTu05dmTsVFrmGpK", "seconds": 272 },
+    { "title": "Thank God It's Christmas", "artist": "Queen", "spotify": "2AEjZQblAZwdbcYA1qiexM", "seconds": 262 },
+    { "title": "Santa Claus Is Comin' to Town", "artist": "Bruce Springsteen", "spotify": "6s2wpWPFPAgKg2LXxi1Oee", "seconds": 268 },
+    { "title": "Please Come Home for Christmas", "artist": "Bon Jovi", "spotify": "5tbSC9aFC7fzlI3BMEs2Wr", "seconds": 173 },
+    { "title": "Christmas Is All Around", "artist": "Billy Mack (Love Actually)", "spotify": "2bWizjWMdoTFUmMdaZsZsi", "seconds": 228 },
+    { "title": "Somewhere in My Memory", "artist": "John Williams (Alene Hjemme)", "spotify": "5iu3nNBqLd1St9pNQbbs8a", "seconds": 230 },
+    { "title": "Kdepak ty ptáčku hnízdo máš", "artist": "Karel Gott (Tre nøtter til Askepott)", "spotify": "0FCCrsgjgqsaqg401j0Bxj", "seconds": 177 },
+    { "title": "Christmas Time (Don't Let the Bells End)", "artist": "The Darkness", "spotify": "46w8k81V0eSBx64XuVHxT2", "seconds": 212 },
+    { "title": "Merry Christmas (I Don't Want to Fight Tonight)", "artist": "Ramones", "spotify": "6HA6r647BX7lOIDzQ3PBb9", "seconds": 129 },
+    { "title": "I Wish It Could Be Christmas Everyday", "artist": "Wizzard", "spotify": "1mH6tZC6iXIHPI6EixCwxw", "seconds": 279 },
+    { "title": "Mary's Boy Child / Oh My Lord", "artist": "Boney M.", "spotify": "2qqZ5fOGuNvYVzgPFDLQ4l", "seconds": 241 },
+    { "title": "Carol of the Bells", "artist": "Trans-Siberian Orchestra", "spotify": "4Tj6hKNP3MeqgSV3p9XILH", "seconds": 209 },
+    { "title": "It's Hard to Be a Nissemann", "artist": "The Julekalender", "spotify": "4X5b8TGBJ7nSPoqb66XIKi", "seconds": 172 },
+    { "title": "Christmas in Hollis", "artist": "Run-D.M.C.", "spotify": "41onDks2UPbyjer5fMeUWf", "seconds": 179 },
+    { "title": "Himlen i min famn", "artist": "Carola", "spotify": "6135boBE5RW4RWfS7WN2mD", "seconds": 296 }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "name": "Nyttårsbingo",
+ "theme": "nyttaar",
+ "tagline": "Fem kategorier, én per bokstav. 49 kjente låter.",
+ "hints": [
+  "en stor hit på 80-tallet",
+  "det er et værfenomen i tittelen"
+ ],
+ "farewell": "Godt nytt år!",
+ "sheets": 30,
+ "players": [
+  6,
+  8,
+  10,
+  12,
+  15,
+  20,
+  25,
+  30
+ ],
+ "categories": [
+  {
+   "name": "Julemusikk",
+   "short": "Jul",
+   "songs": [
+    { "title": "Last Christmas", "artist": "Wham!", "spotify": "2FRnf9qhLbvw8fu4IBXx78", "seconds": 263 },
+    { "title": "All I Want for Christmas Is You", "artist": "Mariah Carey", "spotify": "0bYg9bo50gSsH3LtXe2SQn", "seconds": 242 },
+    { "title": "Fairytale of New York", "artist": "The Pogues & Kirsty MacColl", "spotify": "3VTNVsTTu05dmTsVFrmGpK", "seconds": 272 },
+    { "title": "Jingle Bell Rock", "artist": "Bobby Helms", "spotify": "6TkXViJUO3SA6FMcrNwlD9", "seconds": 133 },
+    { "title": "Driving Home for Christmas", "artist": "Chris Rea", "spotify": "3Z3QhZAZpqwZa1phsbQ3JZ", "seconds": 240 },
+    { "title": "Feliz Navidad", "artist": "José Feliciano", "spotify": "0oPdaY4dXtc3ZsaG17V972", "seconds": 182 },
+    { "title": "Rockin' Around the Christmas Tree", "artist": "Brenda Lee", "spotify": "3uCAiAITsCdMghglyxqqtN", "seconds": 124 },
+    { "title": "Merry Xmas Everybody", "artist": "Slade", "spotify": "0UZeOAlO2Wm6LIq8uhf05l", "seconds": 224 },
+    { "title": "Do They Know It's Christmas?", "artist": "Band Aid II", "spotify": "7ieDawDulhuhyXJcnJ8iwI", "seconds": 265 },
+    { "title": "Kvelden før kvelden", "artist": "Emma Steinbakken", "spotify": "4CZWaBIql6lVDtG45MnTeA", "seconds": 156 }
+   ]
+  },
+  {
+   "name": "One-hit wonders",
+   "short": "One-hit wonders",
+   "songs": [
+    { "title": "Macarena", "artist": "Los Del Rio", "spotify": "6mhw2fEPH4fMF0wolNm96e", "seconds": 223 },
+    { "title": "Mambo No. 5", "artist": "Lou Bega", "spotify": "6x4tKaOzfNJpEJHySoiJcs", "seconds": 220 },
+    { "title": "Blue (Da Ba Dee)", "artist": "Eiffel 65", "spotify": "7lMIJ4EFWRVoAIPDpeGyM3", "seconds": 220 },
+    { "title": "Kung Fu Fighting", "artist": "Carl Douglas", "spotify": "7K8QsHbmUpSX37oOCL4e2g", "seconds": 198 },
+    { "title": "Ice Ice Baby", "artist": "Vanilla Ice", "spotify": "3XVozq1aeqsJwpXrEZrDJ9", "seconds": 254 },
+    { "title": "Lambada", "artist": "Kaoma", "spotify": "6xepovPqjvrkEw9Y5AMmTm", "seconds": 207 },
+    { "title": "Tubthumping", "artist": "Chumbawamba", "spotify": "6RQwM7V8963c1WSmvGEoHu", "seconds": 234 },
+    { "title": "Sugar, Sugar", "artist": "The Archies", "spotify": "3iSws76HjaU7k49EqJVTfF", "seconds": 167 },
+    { "title": "Spirit in the Sky", "artist": "Norman Greenbaum", "spotify": "1RrdiG35aqA1mjceM2Wm90", "seconds": 240 },
+    { "title": "Mmm Mmm Mmm Mmm", "artist": "Crash Test Dummies", "spotify": "76nvqWPFucUra1xCkN1tnD", "seconds": 235 }
+   ]
+  },
+  {
+   "name": "Gamle svisker",
+   "short": "Svisker",
+   "songs": [
+    { "title": "Rock Around the Clock", "artist": "Bill Haley & His Comets", "spotify": "194gOzet5fAg20g2JuGGbu", "seconds": 132 },
+    { "title": "Lys og varme", "artist": "Åge Aleksandersen", "spotify": "4CCjIfU7sTBuBvVp81pddO", "seconds": 305 },
+    { "title": "Stand By Me", "artist": "Ben E. King", "spotify": "6OzAkuRDmEpd52RF1g1WvU", "seconds": 175 },
+    { "title": "Respect", "artist": "Aretha Franklin", "spotify": "7s25THrKz86DM225dOYwnr", "seconds": 148 },
+    { "title": "Bohemian Rhapsody", "artist": "Queen", "spotify": "2JiDi0qAXsPwhPqA2qaKGt", "seconds": 354 },
+    { "title": "Hotel California", "artist": "Eagles", "spotify": "40riOy7x9W7GXjyGp4pjAv", "seconds": 391 },
+    { "title": "Jailhouse Rock", "artist": "Elvis Presley", "spotify": "4gphxUgq0JSFv2BCLhNDiE", "seconds": 149 },
+    { "title": "Sweet Home Alabama", "artist": "Lynyrd Skynyrd", "spotify": "7IInCJ17PSGfmRgz56cOiZ", "seconds": 241 },
+    { "title": "Johnny B. Goode", "artist": "Chuck Berry", "spotify": "4PYYiCHTAiqKfxnEND4N5Z", "seconds": 158 }
+   ]
+  },
+  {
+   "name": "80-tallet",
+   "short": "80-tallet",
+   "songs": [
+    { "title": "Take on Me", "artist": "a-ha", "spotify": "2WfaOiMkCvy7F5fcp2zZ8L", "seconds": 225 },
+    { "title": "Billie Jean", "artist": "Michael Jackson", "spotify": "7J1uxwnxfQLu4APicE5Rnj", "seconds": 294 },
+    { "title": "Girls Just Want to Have Fun", "artist": "Cyndi Lauper", "spotify": "4y1LsJpmMti1PfRQV9AWWe", "seconds": 238 },
+    { "title": "The Final Countdown", "artist": "Europe", "spotify": "3MrRksHupTVEQ7YbA0FsZK", "seconds": 310 },
+    { "title": "Sweet Dreams (Are Made of This)", "artist": "Eurythmics", "spotify": "6zIfdCmmhPCX0cMquBsC37", "seconds": 293 },
+    { "title": "Wake Me Up Before You Go-Go", "artist": "Wham!", "spotify": "0ikz6tENMONtK6qGkOrU3c", "seconds": 231 },
+    { "title": "Footloose", "artist": "Kenny Loggins", "spotify": "6W2VbtvMrDXm5vYeB7amkO", "seconds": 221 },
+    { "title": "Don't Stop Believin'", "artist": "Journey", "spotify": "77NNZQSqzLNqh2A9JhLRkg", "seconds": 249 },
+    { "title": "Like a Prayer", "artist": "Madonna", "spotify": "2v7ywbUzCgcVohHaKUcacV", "seconds": 341 },
+    { "title": "Eye of the Tiger", "artist": "Survivor", "spotify": "2HHtWyy5CgaQbC7XSoOb0e", "seconds": 244 }
+   ]
+  },
+  {
+   "name": "Vinter og vær",
+   "short": "Vinter og vær",
+   "songs": [
+    { "title": "Cold as Ice", "artist": "Foreigner", "spotify": "7vidktgNZFQylTgH1GEnMs", "seconds": 203 },
+    { "title": "Let It Snow! Let It Snow! Let It Snow!", "artist": "Dean Martin", "spotify": "1dQPM6NTmRjDHFiXQpwEOi", "seconds": 118 },
+    { "title": "Purple Rain", "artist": "Prince", "spotify": "1uvyZBs4IZYRebHIB1747m", "seconds": 522 },
+    { "title": "Raindrops Keep Fallin' On My Head", "artist": "B.J. Thomas", "spotify": "0oMTxTIHAt3hstaoObsmFs", "seconds": 184 },
+    { "title": "Sommerfuggel i vinterland", "artist": "Halvdan Sivertsen", "spotify": "6TYTKJKCLhMely2cdBRorF", "seconds": 259 },
+    { "title": "Here Comes the Rain Again", "artist": "Eurythmics", "spotify": "3ZooowctgcKwNx7XtRK3W0", "seconds": 300 },
+    { "title": "It's Raining Men", "artist": "The Weather Girls", "spotify": "2IvetNzSZMH5gwjInoyr18", "seconds": 325 },
+    { "title": "Set Fire to the Rain", "artist": "Adele", "spotify": "3di5hcvxxciiqwMH1jarhY", "seconds": 243 },
+    { "title": "Her kommer vinteren", "artist": "Ingrid Olava", "spotify": "2xodF30Llb2Xc8cjPehmwE", "seconds": 170 },
+    { "title": "Wind of Change", "artist": "Scorpions", "spotify": "5WSsTyBvMEFG3ac6JKb9gY", "seconds": 309 }
+   ]
+  }
+ ]
+}
